@@ -1,0 +1,96 @@
+<img class="bg-img" src="/images/login_bg.png" alt="">
+<div class="component">
+    <mat-card class="card" tabindex="-1" appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Government Services Portal</mat-card-title>
+        </mat-card-header>
+        
+        <mat-tab-group class="login-tabs" (selectedIndexChange)="selectedTab.set($event)">
+            <!-- User Login Tab -->
+            <mat-tab label="User Login" class="tab-content">
+                <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                    <div class="field">
+                        <label for="username">Login ID / Email</label>
+                        <mat-form-field appearance="outline">
+                            <input matInput id="username" formControlName="username" placeholder="Enter your email or username">
+                            @if (loginForm.get("username")?.hasError("required")) {
+                                <mat-error>Username/Email is required </mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <mat-form-field appearance="outline">
+                            <input id="password" matInput formControlName="password" [type]="hide() ? 'password' : 'text'" placeholder="" />
+                            <button
+                                type="button"
+                                mat-icon-button
+                                matSuffix
+                                (click)="clickEvent($event)"
+                                [attr.aria-label]="'Hide password'"
+                                [attr.aria-pressed]="hide()"
+                            >
+                                <mat-icon class="material-symbols-rounded">{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                            </button>
+                            @if (loginForm.get("password")?.hasError("required")) {
+                                <mat-error>Password is required </mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+
+                    <mat-card-actions>
+                        <a class="link" (click)="onForgotPassword()">Forgot Password?</a>
+                        <button class="btn" type="submit" mat-flat-button color="primary">Login</button>
+                    </mat-card-actions>
+
+                    <div class="register-link-container">
+                        <span>New to our portal? <a href="javascript:void(0)" (click)="goToRegister()" class="register-link">Create Account</a></span>
+                    </div>
+                </form>
+            </mat-tab>
+
+            <!-- Admin Login Tab -->
+            <mat-tab label="Admin Login" class="tab-content">
+                <form class="login-form" [formGroup]="adminLoginForm" (ngSubmit)="onAdminLogin()">
+                    <div class="field">
+                        <label for="admin-username">Admin ID / Email</label>
+                        <mat-form-field appearance="outline">
+                            <input matInput id="admin-username" formControlName="username" placeholder="Enter your admin email or username">
+                            @if (adminLoginForm.get("username")?.hasError("required")) {
+                                <mat-error>Admin ID/Email is required </mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+
+                    <div class="field">
+                        <label for="admin-password">Password</label>
+                        <mat-form-field appearance="outline">
+                            <input id="admin-password" matInput formControlName="password" [type]="hideAdmin() ? 'password' : 'text'" placeholder="" />
+                            <button
+                                type="button"
+                                mat-icon-button
+                                matSuffix
+                                (click)="clickEventAdmin($event)"
+                                [attr.aria-label]="'Hide password'"
+                                [attr.aria-pressed]="hideAdmin()"
+                            >
+                                <mat-icon class="material-symbols-rounded">{{hideAdmin() ? 'visibility_off' : 'visibility'}}</mat-icon>
+                            </button>
+                            @if (adminLoginForm.get("password")?.hasError("required")) {
+                                <mat-error>Password is required </mat-error>
+                            }
+                        </mat-form-field>
+                    </div>
+
+                    <mat-card-actions>
+                        <a class="link" (click)="onForgotPassword()">Forgot Password?</a>
+                        <button class="btn" type="submit" mat-flat-button color="primary">Login as Admin</button>
+                    </mat-card-actions>
+                </form>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-card>
+</div>
+
+

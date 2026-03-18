@@ -1,0 +1,83 @@
+@use 'ngx-toastr/toastr';
+
+.toast-container .ngx-toastr {
+  background-position: 15px 14px;
+  font-size: 14px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 14px -6px rgba(19, 25, 39, 0.12), 0px 10px 32px -4px rgba(19, 25, 39, 0.10);
+  background-image: none;
+  height: fit-content;
+  padding: 15px 40px 15px 30px;
+  margin-bottom: 50px;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+  max-width: 450px;
+  width: 100% !important;
+}
+
+.toast-warning {
+  // background-image: url("../../assets/zeus/toastr/circle-exclamation-solid.svg");
+  background-color: var(--orange-30);
+  color: black !important;
+  // border-left: 6px solid #e9c141;
+
+  .toast-close-button span {
+    color: var(--orange-80);
+    text-shadow: 0 0px 0 var(--orange-80);
+  }
+}
+.toast-info {
+  // background-image: url("../../assets/zeus/toastr/circle-info-solid.svg");
+  background-color: #ecf0fc;
+  color: black !important;
+  // border-left: 6px solid #3664dd;
+  .toast-close-button span {
+    color: var(--blue-80);
+    text-shadow: 0 0px 0 var(--orange-80);
+  }
+}
+.toast-error {
+  // background-image: url("../../assets/zeus/toastr/circle-xmark-solid.svg");
+  background-color: var(--red-30);
+  color: var(--grey-100) !important;
+  // border-left: 6px solid #c93026;
+
+  .toast-close-button span {
+    color: var(--red-80);
+    text-shadow: 0 0px 0 var(--red-80);
+  }
+}
+.toast-success {
+  // background-image: url("../../assets/zeus/toastr/circle-check-solid.svg");
+  background-color: var(--theme-30);
+  // background-color: #ffffff;
+  color: var(--grey-100) !important;
+  // border-left: 6px solid #387a23;
+
+  .toast-close-button span {
+    color: var(--theme-80);
+    text-shadow: 0 0px 0 var(--theme-80);
+  }
+}
+
+.toast-title {
+  font-weight: 600 !important;
+}
+
+.toast-close-button {
+  position: absolute;
+  top: 0px;
+  // right: 8px;
+  font-weight: 100;
+  color: #fff;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-bottom: 4px !important;
+  right: 15px;
+
+  span {
+    scale: 1.5;
+    font-weight: 200;
+    font-size: 16px !important;
+  }
+}

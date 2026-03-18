@@ -1,0 +1,27 @@
+<div class="site" [style.--sidebar-margin-top]="sidebarMarginTop()">
+  <mat-sidenav-container [class.sidenav-container-desktop]="viewMode() === 'lg'">
+    <mat-sidenav #snav
+      [disableClose]="viewMode() === 'lg'"
+      [mode]="viewMode() !== 'lg' ? 'over' : 'side'"
+      [opened]="viewMode() === 'lg'" class="side-nav" (closed)="this.viewModeService.closeSideNav()">
+      <app-sidebar (submenuSelected)="onSubmenuSelected()"/>
+    </mat-sidenav>
+
+
+    <mat-sidenav-content (focusin)="setSideNavFocused(false)" tabindex="-1"
+      [ngClass]="{'mobile-content': viewMode() !== 'lg', 'desktop-content': viewMode() === 'lg'}"
+      [style.margin-left]="'230px'">
+      <app-header />
+
+      <div [attr.view-mode]="viewMode()" class="site__body">
+        <router-outlet />
+        <!-- <button (click)="onSideNavToggle()">toggle</button> -->
+      </div>
+    </mat-sidenav-content>
+
+    <mat-sidenav autoFocus="false" #snavEnd disableClose="false" [mode]="'over'" position="end" [opened]="false" class="side-nav-end" [style.--sidebar-height]="sidebarHeight()" (closed)="sideBarEndSerivce.dismiss()">
+      <ng-container *ngComponentOutlet="sideBarEndSerivce.sideBarEndOpened(); inputs:sideBarInputs()"></ng-container>
+    </mat-sidenav>
+  </mat-sidenav-container>
+
+</div>

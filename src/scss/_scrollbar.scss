@@ -1,0 +1,33 @@
+$scrollbar-color: var(--grey-10);
+$scrollbar-color: #89898900;
+
+$scrollbar-hover: #898989;
+$scrollbar-track-hover: var(--grey-20);
+
+* {
+    &::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+        // background-color: #e1e1e1;
+    }
+
+    &::-webkit-scrollbar-track {
+        // background: #e1e1e1;
+        // border-radius: 5px;
+        // margin-block: 60px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $scrollbar-color;
+        border-radius: 100px;
+        box-shadow: rgba(255, 255, 255, 0.3) 0 0 0 1px;
+    }
+
+    &:hover::-webkit-scrollbar-thumb {
+        background: $scrollbar-track-hover;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        // background: $scrollbar-hover;
+    }
+}

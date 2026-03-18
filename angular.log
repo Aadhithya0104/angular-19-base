@@ -1,0 +1,81 @@
+nohup: ignoring input
+Component HMR has been enabled.
+If you encounter application reload issues, you can manually reload the page to bypass HMR and/or disable this feature with the `--no-hmr` command line option.
+Please consider reporting any issues you encounter here: https://github.com/angular/angular-cli/issues
+
+❯ Building...
+✔ Building...
+Application bundle generation failed. [9.640 seconds]
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2353: Object literal may only specify known properties, and 'otp' does not exist in type 'OtpVerificationResponse | PromiseLike<OtpVerificationResponse>'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/services/otp.service.ts:36:10:
+[37m      36 │           [32motp[37m: otp // Include in response for development
+         ╵           [32m~~~[0m
+
+
+Watch mode enabled. Watching for file changes...
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names                      |  Raw size
+main.js             | main                       | 185.76 kB | 
+styles.css          | styles                     | 164.38 kB | 
+polyfills.js        | polyfills                  |  90.20 kB | 
+scripts.js          | scripts                    |  66.12 kB | 
+chunk-F6IJMPCI.js   | -                          |   8.13 kB | 
+chunk-XYEAMIWL.js   | -                          |   3.40 kB | 
+chunk-VBHAX4VQ.js   | -                          |   2.45 kB | 
+chunk-GVBARYKE.js   | -                          |   2.30 kB | 
+chunk-Y5RQAIA6.js   | -                          |   1.50 kB | 
+chunk-TUG4KMZV.js   | -                          |   1.09 kB | 
+
+                    | Initial total              | 525.34 kB
+
+Lazy chunk files    | Names                      |  Raw size
+chunk-52TLOF4C.js   | admin-dashboard-component  |  64.89 kB | 
+chunk-4E4V2GMA.js   | complaints-component       |  57.36 kB | 
+chunk-RKTLZLVM.js   | grid-component             |  54.80 kB | 
+chunk-XJZXXQKH.js   | users-component            |  54.09 kB | 
+chunk-MGIYDXK5.js   | dashboard-component        |  51.60 kB | 
+chunk-LJBYS3ZE.js   | complaint-detail-component |  38.69 kB | 
+chunk-4MDOZJWM.js   | form-components-component  |  29.72 kB | 
+chunk-N44EKHRJ.js   | -                          |  23.18 kB | 
+chunk-3OIWUKTM.js   | -                          |   2.53 kB | 
+chunk-TCB3RMOM.js   | report-component           |   1.93 kB | 
+chunk-2TYFKKQL.js   | user-component             | 186 bytes | 
+
+Application bundle generation complete. [3.823 seconds]
+
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  ➜  Local:   http://localhost:4200/
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names                      |  Raw size
+main.js             | main                       | 185.76 kB | 
+styles.css          | styles                     | 164.38 kB | 
+polyfills.js        | polyfills                  |  90.20 kB | 
+scripts.js          | scripts                    |  66.12 kB | 
+chunk-F6IJMPCI.js   | -                          |   8.13 kB | 
+chunk-XYEAMIWL.js   | -                          |   3.40 kB | 
+chunk-VBHAX4VQ.js   | -                          |   2.45 kB | 
+chunk-GVBARYKE.js   | -                          |   2.30 kB | 
+chunk-Y5RQAIA6.js   | -                          |   1.50 kB | 
+chunk-TUG4KMZV.js   | -                          |   1.09 kB | 
+
+                    | Initial total              | 525.34 kB
+
+Lazy chunk files    | Names                      |  Raw size
+chunk-52TLOF4C.js   | admin-dashboard-component  |  64.89 kB | 
+chunk-4E4V2GMA.js   | complaints-component       |  57.36 kB | 
+chunk-RKTLZLVM.js   | grid-component             |  54.80 kB | 
+chunk-XJZXXQKH.js   | users-component            |  54.09 kB | 
+chunk-MGIYDXK5.js   | dashboard-component        |  51.60 kB | 
+chunk-LJBYS3ZE.js   | complaint-detail-component |  38.69 kB | 
+chunk-4MDOZJWM.js   | form-components-component  |  29.72 kB | 
+chunk-N44EKHRJ.js   | -                          |  23.18 kB | 
+chunk-3OIWUKTM.js   | -                          |   2.53 kB | 
+chunk-TCB3RMOM.js   | report-component           |   1.93 kB | 
+chunk-2TYFKKQL.js   | user-component             | 186 bytes | 
+
+Application bundle generation complete. [0.340 seconds]
+

@@ -1,0 +1,153 @@
+<div class="complaint-detail-container">
+  @if (isLoading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (!isLoading() && complaint()) {
+  <div class="detail-view">
+    <mat-card class="header-card">
+      <mat-card-content>
+        <button mat-icon-button (click)="goBack()" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div class="header-content">
+          <div>
+            <h2>Complaint Details</h2>
+            <p class="complaint-id">ID: {{ complaint()?.id }}</p>
+          </div>
+          <mat-chip [color]="getStatusColor(complaint()?.status!)" selected>
+            {{ complaint()?.status }}
+          </mat-chip>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="detail-grid">
+      <!-- Main Details Card -->
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Request Information</mat-card-title>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Complaint Type</label>
+              <p>{{ complaint()?.complaintType }}</p>
+            </div>
+            <div class="info-item">
+              <label>Document Type</label>
+              <p>{{ complaint()?.documentType }}</p>
+            </div>
+            <div class="info-item full-width">
+              <label>Subject</label>
+              <p>{{ complaint()?.subject }}</p>
+            </div>
+            <div class="info-item full-width">
+              <label>Description</label>
+              <p>{{ complaint()?.description }}</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- User Details Card -->
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Your Information</mat-card-title>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Name</label>
+              <p>{{ complaint()?.userName }}</p>
+            </div>
+            <div class="info-item">
+              <label>Email</label>
+              <p>{{ complaint()?.userEmail }}</p>
+            </div>
+            <div class="info-item">
+              <label>Mobile Number</label>
+              <p>{{ complaint()?.userMobileNo }}</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Timeline Card -->
+      <mat-card class="detail-card full-width">
+        <mat-card-header>
+          <mat-card-title>Timeline</mat-card-title>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-marker">
+                <mat-icon>done</mat-icon>
+              </div>
+              <div class="timeline-content">
+                <strong>Submitted</strong>
+                <p>{{ complaint()?.createdDate | date: 'medium' }}</p>
+              </div>
+            </div>
+
+            @if (complaint()?.status !== ComplaintStatus.Applied) {
+            <div class="timeline-item">
+              <div class="timeline-marker" [class.active]="complaint()?.status !== ComplaintStatus.Applied">
+                <mat-icon>schedule</mat-icon>
+              </div>
+              <div class="timeline-content">
+                <strong>Under Review</strong>
+                <p>{{ complaint()?.updatedDate | date: 'medium' }}</p>
+              </div>
+            </div>
+            }
+
+            @if (complaint()?.status === ComplaintStatus.Completed) {
+            <div class="timeline-item">
+              <div class="timeline-marker active">
+                <mat-icon>check_circle</mat-icon>
+              </div>
+              <div class="timeline-content">
+                <strong>Completed</strong>
+                <p>{{ complaint()?.resolutionDate | date: 'medium' }}</p>
+              </div>
+            </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Admin Notes Card -->
+      @if (complaint()?.adminNotes) {
+      <mat-card class="detail-card full-width">
+        <mat-card-header>
+          <mat-card-title>Admin Notes</mat-card-title>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+          <p>{{ complaint()?.adminNotes }}</p>
+        </mat-card-content>
+      </mat-card>
+      }
+    </div>
+
+    <mat-card-actions class="action-buttons">
+      <button mat-stroked-button (click)="goBack()">Back to Complaints</button>
+    </mat-card-actions>
+  </div>
+  }
+
+  @if (!isLoading() && !complaint()) {
+  <mat-card class="error-card">
+    <mat-card-content>
+      <mat-icon class="error-icon">error</mat-icon>
+      <h3>Complaint Not Found</h3>
+      <p>The complaint you're looking for doesn't exist or has been deleted.</p>
+      <button mat-flat-button color="primary" (click)="goBack()">Back to Complaints</button>
+    </mat-card-content>
+  </mat-card>
+  }
+</div>

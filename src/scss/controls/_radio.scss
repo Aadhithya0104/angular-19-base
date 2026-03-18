@@ -1,0 +1,78 @@
+.mat-mdc-radio-group {
+  margin-bottom: 10px;
+  display: flex;
+  gap: 20px;
+  translate: -5px;
+}
+
+.mat-mdc-radio-button {
+  --mat-radio-checked-ripple-color: var(--theme-80);
+  --mat-radio-ripple-color: var(--theme-80);
+  --mdc-radio-state-layer-size: 20px;
+
+  --mdc-radio-unselected-hover-icon-color: var(--theme-80);
+  --mdc-radio-unselected-focus-icon-color: var(--theme-80);
+  --mdc-radio-unselected-icon-color: var(--theme-80);
+  --mdc-radio-unselected-pressed-icon-color: var(--theme-80);
+  --mdc-radio-selected-focus-icon-color: var(--theme-80);
+  --mdc-radio-selected-hover-icon-color: var(--theme-80);
+  --mdc-radio-selected-icon-color: var(--theme-80);
+  --mdc-radio-selected-pressed-icon-color: var(--theme-80);
+
+  .mat-internal-form-field {
+    column-gap: 5px;
+  }
+
+
+  .mdc-radio {
+    width: 16px !important;
+    height: 16px !important;
+    padding: calc((var(--mdc-radio-state-layer-size, 40px) - 16px) / 2) !important;
+  }
+
+  .mdc-radio__background {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .mdc-radio__background::before {
+    top: calc(-1 * (var(--mdc-radio-state-layer-size) - 16px) / 2) !important;
+    left: calc(-1 * (var(--mdc-radio-state-layer-size) - 16px) / 2) !important;
+  }
+
+  .mat-mdc-radio-button .mdc-radio__native-control {
+    top: -1px !important;
+    left: -1px !important;
+  }
+
+  .mdc-radio__inner-circle {
+    top: -2px !important;
+    left: -2px !important;
+  }
+
+  .mdc-radio__outer-circle {
+    border-width: 1px !important;
+    transition: border-width .2s ease-in;
+  }
+
+  .mdc-radio__native-control:enabled:checked+.mdc-radio__background>.mdc-radio__outer-circle {
+    border-width: 4px !important;
+  }
+
+  .mdc-radio__native-control:enabled:checked+.mdc-radio__background>.mdc-radio__inner-circle {
+    border-width: 0px;
+    border-color: transparent;
+  }
+
+  .mat-internal-form-field>label {
+    padding-left: 0;
+  }
+
+  .mdc-radio__native-control:checked+.mdc-radio__background .mdc-radio__inner-circle {
+    transform: scale(0.4) !important;
+  }
+
+  .mdc-label {
+    margin-bottom: 0;
+  }
+}

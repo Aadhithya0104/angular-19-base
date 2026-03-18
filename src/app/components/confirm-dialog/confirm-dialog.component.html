@@ -1,0 +1,15 @@
+<div class="component">
+  <div class="header">
+    <h2>{{data.title}}</h2>
+    <button (click)="onClose()" class="btn btn-close" mat-icon-button aria-label="Close confirm dialog">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+  </div>
+  <div class="body">
+    <p class="desc">{{data.description}}</p>
+    <div class="prompt">{{prompt}}</div>
+  </div>
+  <div class="actions">
+    <button (click)="onConfirm()" class="btn btn-theme" mat-button>Confirm</button>
+  </div>
+</div>

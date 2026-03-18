@@ -1,0 +1,25 @@
+<form>
+  <header class="header-component">
+      @if (viewMode() !== 'lg') {
+        <button (click)="openSideNav()" type="button" class="btn btn-menu" mat-icon-button aria-label="Menu">
+          <mat-icon class="material-symbols-rounded">menu</mat-icon>
+        </button>
+      }
+
+      @let fullname = sessionService.session()?.['user.fullname'];
+      @let firstname = fullname?.split(" ")?.[0] ?? '';
+      @let lastname = fullname?.split(" ")?.[1] ?? '';
+      <button  type="button" class="btn btn-avatar" [matMenuTriggerFor]="menu" aria-label="User Menu">{{firstname[0]+lastname[0]}}</button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>
+        <mat-icon class="material-symbols-outlined">account_circle</mat-icon>
+        <span>My profile</span>
+      </button>
+      <button (click)="onSignOut()" mat-menu-item>
+        <mat-icon class="material-symbols-outlined">logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </header>
+</form>
+

@@ -1,0 +1,182 @@
+.bg-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.1;
+}
+
+.component {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+  position: relative;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  @media (max-width: 800px) {
+    justify-content: center;
+    padding: 20px;
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+
+  mat-card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.75rem 2rem;
+    margin-bottom: 0;
+
+    mat-card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+}
+
+.login-tabs {
+  ::ng-deep {
+    .mdc-tab-bar {
+      background: #f8f8f8;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .mdc-tab {
+      flex: 1;
+      padding: 0;
+      min-height: 44px;
+
+      .mdc-tab__content {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .mdc-tab__text-label {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.tab-content {
+  padding: 1.5rem 2rem;
+  min-height: auto;
+  display: block;
+
+  mat-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.25rem 0 0 0;
+    padding: 0;
+
+    .link {
+      color: #667eea;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #764ba2;
+        text-decoration: underline;
+      }
+    }
+
+    .btn {
+      min-width: 110px;
+    }
+  }
+}
+
+.login-form {
+  width: 100%;
+
+  .field {
+    margin-bottom: 1.25rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+      color: #333;
+      font-size: 0.85rem;
+    }
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    &:last-of-type {
+      margin-bottom: 0.75rem;
+    }
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .card {
+    max-width: 100%;
+  }
+
+  .tab-content {
+    padding: 1.25rem 1.5rem;
+  }
+
+  mat-card-header {
+    padding: 1.5rem !important;
+
+    mat-card-title {
+      font-size: 1rem !important;
+    }
+  }
+
+  .login-form .field {
+    margin-bottom: 1rem;
+  }
+
+  .login-tabs {
+    ::ng-deep {
+      .mdc-tab__content {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.8rem !important;
+      }
+    }
+  }
+}
+
+.register-link-container {
+  text-align: center;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e0e0e0;
+  font-size: 0.8rem;
+  color: #666;
+
+  .register-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+  }
+}

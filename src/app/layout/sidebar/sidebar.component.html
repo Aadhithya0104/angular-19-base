@@ -1,0 +1,85 @@
+<aside class="sidebar">
+  <nav>
+      <ul class="menus">
+          @for(item of menu(); track item.title; let i = $index) {
+          <li class="item" [style.--submenuCount]="item.submenu.length" [ngClass]="{'active': item.active, 'closing': closingIndex() === i, 'collapsed': sideNavCollapsed()}" (animationend)="onListItemAnimationEnd($event)">
+
+              @if (item.submenu.length) {
+                  <button class="btn-link" [class.active]="item.active" (click)="onMenuItemClick(i)">
+                    <div class="link-content">
+                      <div class="link-icon-wrapper">
+                        <span class="material-symbols-outlined">{{item.icon}}</span>
+                      </div>
+
+                      @if (!sideNavCollapsed()) {
+                        <div class="link-label">
+                          <span class="label">{{item.title}}</span>
+                        </div>
+                        @if(item.submenu.length) {
+                          <div class="link-expand-wrapper">
+                            <span class="expand material-symbols-outlined">keyboard_arrow_down</span>
+                          </div>
+                        }
+                      }
+                    </div>
+                  </button>
+              } @else {
+                  <a [class.active]="item.active" [routerLink]="item.path" (click)="onMenuItemClick(i)">
+                      <div class="link-content">
+                        <div class="link-icon-wrapper">
+                          <span class="material-symbols-outlined">{{item.icon}}</span>
+                        </div>
+                        @if (!sideNavCollapsed()) {
+                          <div class="link-label">
+                            <span class="label">{{item.title}}</span>
+                          </div>
+                        }
+                      </div>
+
+                      @if(item.submenu.length) {
+                        <span class="expand material-symbols-outlined">keyboard_arrow_down</span>
+                      }
+                  </a>
+              }
+
+              @if (item.active || closingIndex() === i) {
+              <ul class="submenus">
+                  @for(subitem of item.submenu; track subitem.title; let j = $index) {
+                  <li tabindex="-1" class="sub-item" [routerLink]="subitem.path" (click)="onSubmenuItemClick(i, j)">
+                      <a [class.active]="subitem.active" [routerLink]="subitem.path">
+                        <div class="link-content">
+                          <div class="link-icon-wrapper" [class.collapsed]="sideNavCollapsed()">
+                            @if (this.sideNavCollapsed()) {
+                              <mat-icon [class]="'icon' + ' ' +  subitem.icon" [svgIcon]="subitem.icon"></mat-icon>
+                            } @else {
+                              <div class="sub-item-dot"></div>
+                            }
+
+                          </div>
+                          @if (!sideNavCollapsed()) {
+                            <div class="link-label">
+                              <span class="label">{{subitem.title}}</span>
+                            </div>
+                          }
+                        </div>
+                      </a>
+                  </li>
+                  }
+              </ul>
+              }
+          </li>
+          }
+      </ul>
+  </nav>
+
+    <!-- <div class="actions" [class.tab]="this.sideNavCollapsed()">
+        <a routerLink="settings" mat-flat-button class="btn btn-black">
+          <mat-icon class="icon-gear" svgIcon="settings"></mat-icon>
+          Settings
+        </a>
+        <button mat-stroked-button class="btn btn-white">
+          <mat-icon class="icon-support" svgIcon="support"></mat-icon>
+          Chat support
+        </button>
+    </div> -->
+</aside>

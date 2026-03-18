@@ -1,0 +1,8 @@
+@use '@angular/material' as mat;
+
+:root {
+  @include mat.tooltip-overrides((
+    supporting-text-size: var(--11px),
+    container-color: var(--grey-80)
+  ));
+}

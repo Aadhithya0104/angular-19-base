@@ -1,0 +1,200 @@
+<div class="dashboard-container">
+  <!-- Welcome Card -->
+  <mat-card class="welcome-card">
+    <mat-card-content>
+      <div class="welcome-header">
+        <div>
+          <h2>Welcome, {{ userName() }}</h2>
+          <p>{{ userEmail() }}</p>
+        </div>
+        <div class="header-actions">
+          <button mat-icon-button matTooltip="Refresh Now" (click)="refreshNow()" [disabled]="isLoading()">
+            <mat-icon [class.spinning]="isLoading()">refresh</mat-icon>
+          </button>
+          <button mat-flat-button color="primary" (click)="createNewComplaint()">
+            <mat-icon>add</mat-icon>
+            New Complaint
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (isLoading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-header">
+            <h3>Total Requests</h3>
+            <mat-icon class="stat-icon primary">folder</mat-icon>
+          </div>
+          <p class="stat-value">{{ totalComplaints() }}</p>
+          <p class="stat-label">All complaints submitted</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-header">
+            <h3>Applied</h3>
+            <mat-icon class="stat-icon blue">assignment</mat-icon>
+          </div>
+          <p class="stat-value blue">{{ appliedComplaints() }}</p>
+          <p class="stat-label">Newly submitted</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-header">
+            <h3>Pending</h3>
+            <mat-icon class="stat-icon warn">access_time</mat-icon>
+          </div>
+          <p class="stat-value warn">{{ pendingComplaints() }}</p>
+          <p class="stat-label">Under review</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-header">
+            <h3>Completed</h3>
+            <mat-icon class="stat-icon success">check_circle</mat-icon>
+          </div>
+          <p class="stat-value success">{{ completedComplaints() }}</p>
+          <p class="stat-label">Resolved</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Recent Complaints -->
+  <mat-card class="complaints-card">
+    <mat-card-header>
+      <div class="card-header">
+        <mat-card-title>Recent Requests</mat-card-title>
+        <button mat-button (click)="goToComplaints()">
+          View All
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+
+    @if (complaints().length > 0) {
+    <mat-card-content class="table-content">
+      <div class="table-responsive">
+        <table mat-table [dataSource]="complaints().slice(0, 5)" class="complaints-table">
+          <!-- Type Column -->
+          <ng-container matColumnDef="complaintType">
+            <th mat-header-cell *matHeaderCellDef>Request Type</th>
+            <td mat-cell *matCellDef="let element">
+              <span class="type-badge">{{ element.complaintType }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Subject Column -->
+          <ng-container matColumnDef="subject">
+            <th mat-header-cell *matHeaderCellDef>Subject</th>
+            <td mat-cell *matCellDef="let element">
+              <strong>{{ element.subject }}</strong>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let element">
+              <mat-chip [color]="getStatusColor(element.status)" selected>
+                {{ element.status }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Date Column -->
+          <ng-container matColumnDef="createdDate">
+            <th mat-header-cell *matHeaderCellDef>Submitted</th>
+            <td mat-cell *matCellDef="let element">
+              {{ element.createdDate | date: 'short' }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="viewComplaint(row.id)"
+            class="complaint-row"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+    } @else {
+    <mat-card-content class="empty-state">
+      <mat-icon class="empty-icon">inbox</mat-icon>
+      <h3>No Complaints Yet</h3>
+      <p>You haven't submitted any complaints or requests.</p>
+      <button mat-flat-button color="primary" (click)="createNewComplaint()">
+        Create First Request
+      </button>
+    </mat-card-content>
+    }
+  </mat-card>
+
+  <!-- Quick Actions -->
+  <mat-card class="actions-card">
+    <mat-card-header>
+      <mat-card-title>Quick Actions</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <div class="actions-grid">
+        <button mat-stroked-button (click)="createNewComplaint()" class="action-button">
+          <mat-icon>add_circle</mat-icon>
+          <div>
+            <strong>Submit New</strong>
+            <p>File a new complaint or request</p>
+          </div>
+        </button>
+        <button mat-stroked-button (click)="goToComplaints()" class="action-button">
+          <mat-icon>list</mat-icon>
+          <div>
+            <strong>View All</strong>
+            <p>See all your submitted requests</p>
+          </div>
+        </button>
+        <button mat-stroked-button class="action-button" [matMenuTriggerFor]="helpMenu">
+          <mat-icon>help</mat-icon>
+          <div>
+            <strong>Need Help?</strong>
+            <p>Find answers and support</p>
+          </div>
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Help Menu -->
+<mat-menu #helpMenu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>description</mat-icon>
+    <span>View Guidelines</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>contact_support</mat-icon>
+    <span>Contact Support</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>info</mat-icon>
+    <span>FAQs</span>
+  </button>
+</mat-menu>
